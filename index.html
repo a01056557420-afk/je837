@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0EA5E9">
+<title>아동간호학Ⅳ · 12주차 퀘스트</title>
+<style>
+  :root{
+    --main:#0EA5E9;
+    --main-dark:#075985;
+    --main-light:#38BDF8;
+    --bg-soft:#E0F2FE;
+    --gold:#F5A623;
+    --ink:#1B2A1E;
+    --muted:#5B6B5E;
+    --card:#FFFFFF;
+    --danger:#D64545;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    background:linear-gradient(160deg,var(--bg-soft) 0%, #ffffff 55%);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:0;
+  }
+  #app{
+    width:100%;
+    max-width:480px;
+    min-height:100vh;
+    background:var(--card);
+    box-shadow:0 0 40px rgba(0,0,0,0.08);
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    overflow-x:hidden;
+  }
+  .screen{
+    display:none;
+    flex-direction:column;
+    flex:1;
+    padding:24px 22px 32px;
+    animation:fadeIn .35s ease;
+  }
+  .screen.active{display:flex;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+  header.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 22px;
+    background:var(--main);
+    color:#fff;
+  }
+  .eyebrow{font-size:13px; font-weight:600; letter-spacing:.3px; opacity:.92;}
+  .badge-row{display:flex; gap:6px;}
+  .badge-slot{
+    width:26px;height:26px;border-radius:50%;
+    background:rgba(255,255,255,0.18);
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;
+    border:1.5px solid rgba(255,255,255,0.4);
+  }
+  .badge-slot.earned{background:var(--gold); border-color:var(--gold);}
+
+  /* Start screen */
+  .hero{
+    text-align:center;
+    padding:18px 0 8px;
+  }
+  .hero .icon{font-size:52px;}
+  .hero h1{font-size:22px; margin:10px 0 4px; color:var(--main-dark);}
+  .hero p.sub{font-size:14px; color:var(--muted); margin:0;}
+
+  .info-card{
+    background:var(--bg-soft);
+    border-radius:16px;
+    padding:16px 18px;
+    margin:18px 0;
+    font-size:13.5px;
+    color:var(--ink);
+    line-height:1.6;
+  }
+  .info-card b{color:var(--main-dark);}
+
+  label.field-label{
+    font-size:13px; font-weight:600; color:var(--main-dark); margin:14px 0 6px; display:block;
+  }
+  input.text-input{
+    width:100%;
+    padding:13px 14px;
+    border-radius:12px;
+    border:1.5px solid #DCE6DC;
+    font-size:16px;
+    outline:none;
+    background:#fff;
+  }
+  input.text-input:focus{border-color:var(--main);}
+
+  .btn{
+    display:block;
+    width:100%;
+    text-align:center;
+    padding:15px 18px;
+    border-radius:14px;
+    border:none;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:10px;
+    transition:transform .12s ease, opacity .12s ease;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:var(--main); color:#fff;}
+  .btn-primary:disabled{background:#B8D9E8; cursor:not-allowed;}
+  .btn-ghost{background:#fff; color:var(--main); border:1.5px solid var(--main);}
+
+  /* Level concept */
+  .level-tag{
+    display:inline-block;
+    background:var(--main);
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+    padding:4px 12px;
+    border-radius:100px;
+    margin-bottom:12px;
+    align-self:flex-start;
+  }
+  h2.level-title{font-size:19px; margin:0 0 14px; color:var(--main-dark); line-height:1.4;}
+  .concept-list{
+    background:var(--bg-soft);
+    border-radius:16px;
+    padding:18px 18px 16px;
+    margin-bottom:8px;
+  }
+  .concept-item{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    margin-bottom:12px;
+    font-size:14px;
+    line-height:1.55;
+  }
+  .concept-item:last-child{margin-bottom:0;}
+  .concept-dot{
+    flex:none;
+    width:22px;height:22px;border-radius:7px;
+    background:var(--main);
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    margin-top:1px;
+  }
+  .concept-item b{color:var(--main-dark);}
+
+  .progress-wrap{margin:16px 0 6px;}
+  .progress-bar{
+    height:7px;
+    background:#E3EFF6;
+    border-radius:100px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:var(--main);
+    border-radius:100px;
+    transition:width .3s ease;
+  }
+  .progress-label{font-size:12px; color:var(--muted); margin-top:6px; text-align:right;}
+
+  /* Question card */
+  .q-card{
+    background:var(--bg-soft);
+    border-radius:16px;
+    padding:18px;
+    margin-bottom:16px;
+  }
+  .q-tag{font-size:11.5px; font-weight:700; color:var(--main); margin-bottom:6px;}
+  .q-text{font-size:15px; line-height:1.6; color:var(--ink); font-weight:600;}
+  .q-scenario{font-size:13.5px; line-height:1.65; color:var(--muted); margin-top:8px; padding-top:10px; border-top:1px dashed #CADCCA;}
+
+  .options{display:flex; flex-direction:column; gap:10px;}
+  .opt{
+    text-align:left;
+    padding:14px 16px;
+    border-radius:12px;
+    border:1.5px solid #DCE6DC;
+    background:#fff;
+    font-size:14.5px;
+    color:var(--ink);
+    cursor:pointer;
+    line-height:1.5;
+  }
+  .opt:active{transform:scale(.99);}
+  .opt.correct{background:#E6F4EA; border-color:var(--main); color:var(--main-dark); font-weight:700;}
+  .opt.wrong{background:#FBEAEA; border-color:var(--danger); color:var(--danger); opacity:.75;}
+  .opt.disabled{pointer-events:none;}
+
+  .feedback{
+    margin-top:14px;
+    padding:14px 16px;
+    border-radius:12px;
+    font-size:13.5px;
+    line-height:1.6;
+    display:none;
+  }
+  .feedback.show{display:block;}
+  .feedback.ok{background:#E6F4EA; color:var(--main-dark);}
+  .feedback.no{background:#FBEAEA; color:var(--danger);}
+
+  /* Badge earn overlay */
+  .badge-pop{
+    text-align:center;
+    padding:30px 10px 10px;
+  }
+  .badge-pop .medal{
+    font-size:76px;
+    display:block;
+    margin-bottom:10px;
+    animation:pop .5s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes pop{0%{transform:scale(0);} 70%{transform:scale(1.15);} 100%{transform:scale(1);}}
+  .badge-pop h2{color:var(--main-dark); font-size:20px; margin:6px 0 4px;}
+  .badge-pop p{color:var(--muted); font-size:14px; margin:0 0 8px;}
+
+  /* Final results */
+  .final-badges{display:flex; justify-content:center; gap:14px; margin:18px 0;}
+  .final-badge{
+    width:64px;height:64px;border-radius:50%;
+    background:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;
+    box-shadow:0 4px 10px rgba(245,166,35,.35);
+  }
+  .final-badge.locked{background:#E3EFF6; box-shadow:none; filter:grayscale(1); opacity:.6;}
+  .stat-row{
+    display:flex; justify-content:space-between;
+    background:var(--bg-soft);
+    border-radius:14px;
+    padding:14px 18px;
+    margin-bottom:10px;
+    font-size:14px;
+  }
+  .stat-row b{color:var(--main-dark);}
+  #submitStatus{font-size:12.5px; color:var(--muted); text-align:center; margin-top:10px; min-height:16px;}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="eyebrow">아동간호학Ⅳ · 12주차</div>
+    <div class="badge-row" id="headerBadges">
+      <div class="badge-slot" data-b="1">🏅</div>
+      <div class="badge-slot" data-b="2">🏅</div>
+      <div class="badge-slot" data-b="3">🏅</div>
+    </div>
+  </header>
+
+  <!-- 0. START -->
+  <section class="screen active" id="screen-start">
+    <div class="hero">
+      <span class="icon">🕊️</span>
+      <h1>종양아동과 호스피스 완화 간호</h1>
+      <p class="sub">23장 · 골육종·죽음의 개념·완화간호</p>
+    </div>
+    <div class="info-card">
+      <b>퀘스트 구성</b><br>
+      레벨 3단계로 진행되며, 각 레벨을 실수 없이 완료하면 배지를 획득합니다.<br><br>
+      <b>Lv.1</b> 골육종(osteosarcoma)<br>
+      <b>Lv.2</b> 죽음에 대한 개념<br>
+      <b>Lv.3</b> 완화간호와 임종간호
+    </div>
+    <label class="field-label">이름</label>
+    <input type="text" class="text-input" id="studentName" placeholder="이름을 입력하세요">
+    <label class="field-label">학번</label>
+    <input type="text" class="text-input" id="studentId" placeholder="학번을 입력하세요" inputmode="numeric">
+    <button type="button" class="btn btn-primary" id="startBtn" style="margin-top:22px;">퀘스트 시작하기</button>
+  </section>
+
+  <!-- LEVEL CONCEPT TEMPLATE (JS renders into #screen-concept) -->
+  <section class="screen" id="screen-concept">
+    <div class="level-tag" id="conceptTag">LEVEL 1</div>
+    <h2 class="level-title" id="conceptTitle"></h2>
+    <div class="concept-list" id="conceptList"></div>
+    <button type="button" class="btn btn-primary" id="conceptStartBtn" style="margin-top:20px;">문제 풀러 가기</button>
+  </section>
+
+  <!-- QUESTION SCREEN -->
+  <section class="screen" id="screen-question">
+    <div class="level-tag" id="qLevelTag">LEVEL 1</div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="progress-label" id="progressLabel">1 / 1</div>
+    </div>
+    <div class="q-card">
+      <div class="q-tag" id="qTag">사례형 문제</div>
+      <div class="q-scenario" id="qScenario"></div>
+      <div class="q-text" id="qText" style="margin-top:12px;"></div>
+    </div>
+    <div class="options" id="qOptions"></div>
+    <div class="feedback" id="qFeedback"></div>
+    <button type="button" class="btn btn-primary" id="nextBtn" style="display:none;">다음</button>
+  </section>
+
+  <!-- BADGE EARNED -->
+  <section class="screen" id="screen-badge">
+    <div class="badge-pop">
+      <span class="medal">🏅</span>
+      <h2 id="badgeTitle">배지 획득!</h2>
+      <p id="badgeDesc">레벨을 완료했습니다.</p>
+    </div>
+    <button type="button" class="btn btn-primary" id="badgeNextBtn">다음 레벨로</button>
+  </section>
+
+  <!-- FINAL -->
+  <section class="screen" id="screen-final">
+    <div class="hero">
+      <span class="icon">🎉</span>
+      <h1>퀘스트 완료!</h1>
+      <p class="sub">수고하셨습니다</p>
+    </div>
+    <div class="final-badges" id="finalBadges">
+      <div class="final-badge locked" data-fb="1">🏅</div>
+      <div class="final-badge locked" data-fb="2">🏅</div>
+      <div class="final-badge locked" data-fb="3">🏅</div>
+    </div>
+    <div class="stat-row"><span>이름</span><b id="fName">-</b></div>
+    <div class="stat-row"><span>학번</span><b id="fId">-</b></div>
+    <div class="stat-row"><span>도달 레벨</span><b id="fLevel">-</b></div>
+    <div class="stat-row"><span>획득 배지</span><b id="fBadgeCount">-</b></div>
+    <button type="button" class="btn btn-primary" id="submitBtn">결과 제출하기</button>
+    <div id="submitStatus"></div>
+  </section>
+
+</div>
+
+<!-- hidden iframe + form for Google Forms submission -->
+<iframe name="hidden_iframe" id="hidden_iframe" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; top:0; left:0;"></iframe>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =============== CONTENT DATA =============== */
+  var LEVELS = [
+    {
+      title: "골육종(osteosarcoma)",
+      concepts: [
+        "골육종은 악성 골조직 종양으로, 성장판이 인접한 <b>하지 부분이나 장골 원위부</b>에 흔히 발생하며 <b>50% 이상이 대퇴골 원위부</b>에서 발생합니다. 청소년기에 가장 많이 발생하며, 종양 크기가 클수록 <b>10세 미만·남아</b>인 경우 예후가 좋지 않습니다.",
+        "진단 3개월 전부터 둔하거나 날카로운 통증이 <b>밤에 심해지는 것</b>이 특징이며, 흔히 외상이나 성장통으로 오인됩니다. 진단은 신체검진(연조직 종괴, 비정상 걸음걸이, 관절가동범위 제한)과 조직검사, 흉부 방사선검사(전이 확인), CT/MRI로 이루어집니다.",
+        "치료는 부분적인 외과적 수술과 집중적인 항암화학요법을 병행하며, <b>수술 전 항암제 투여로 종양 크기를 축소</b>시켜 절단 범위를 최소화합니다. 진단 시 대부분 이미 전이된 상태로 전신 항암화학요법이 필요합니다.",
+        "절단수술 후에는 <b>환상사지통증(phantom limb pain)</b>이 나타날 수 있으며(절단된 사지에서 따끔거림·가려움·통증을 느낌), <b>아미트리프틸린 같은 항우울제</b>가 통증 감소에 효과적입니다. 아동과 가족이 변화된 신체와 기능에 적응할 수 있도록 정서적 지지가 중요합니다."
+      ],
+      questions: [
+        {
+          scenario: "14세 청소년이 무릎 주변의 둔한 통증이 밤에 심해져 성장통으로 여기다가 병원을 방문하였고, 검사 결과 대퇴골 원위부에 골육종으로 진단받아 사지 절단술을 받았다. 수술 후 절단된 다리 부위에서 따끔거림과 가려움, 통증을 호소하였다.",
+          text: "이 아동에게 적용할 간호중재로 가장 옳은 것은?",
+          options: ["환상사지통증(phantom limb pain)으로 판단하고 아미트리프틸린 같은 항우울제 투여를 고려하며 정서적 지지를 제공한다","실제로 존재하지 않는 다리의 통증이므로 심리적 문제로만 간주하고 무시한다","통증 호소는 수술 부위 감염의 확실한 증거이므로 즉시 항생제를 투여한다","성장통이 재발한 것이므로 특별한 조치가 필요하지 않다"],
+          correct: 0,
+          explain: "절단술 후 절단된 사지에서 따끔거림·가려움·통증을 느끼는 것은 환상사지통증(phantom limb pain)의 전형적 증상으로, 감각신경전달 차단으로 발생합니다. 아미트리프틸린 같은 항우울제가 통증 감소에 효과적이며, 아동과 가족에 대한 정서적 지지가 중요합니다."
+        }
+      ]
+    },
+    {
+      title: "죽음에 대한 개념",
+      concepts: [
+        "<b>영아·유아</b>는 죽음을 잠깐 동안의 이별로 인지합니다(하늘나라에 갔다가 다시 돌아올 것으로 생각하는 주술적 사고).",
+        "<b>학령전기</b>는 죽음이 일시적이며 삶과 죽음이 가역적으로 바뀔 수 있다고 인지하여, 죽음을 잠자는 것이나 분리되는 것으로 여기고 관 속의 사람도 숨 쉬고 먹고 잔다고 생각합니다.",
+        "<b>학령기</b> 아동은 성인과 같은 수준으로 이해하기 시작해 <b>죽음이 피할 수 없고 돌이킬 수 없다는 것</b>을 인지하며, 논리적 설명과 단어의 뜻을 이해할 수 있어 <b>사실적이고 정확한 설명</b>이 필요합니다.",
+        "<b>청소년</b>은 죽음에 대한 성숙한 이해를 가지지만 <b>대처하기가 가장 어려운 시기</b>이며, 청소년의 슬픔은 정상적인 청소년기 발달과제 및 갈등과 관련되어 나타납니다."
+      ],
+      questions: [
+        {
+          scenario: "두 아동이 반려동물의 죽음에 대해 서로 다른 반응을 보였다. A 아동(3세)은 \"우리 강아지 언제 다시 놀아줘요?\"라며 죽음을 일시적인 헤어짐 정도로 여겼다. B 아동(9세)은 \"이제 우리 강아지는 다시 못 봐요...\"라며 죽음이 돌이킬 수 없다는 것을 이해하고 슬퍼하였다.",
+          text: "A, B 두 아동의 발달단계별 죽음 개념을 설명한 것으로 가장 옳은 것은?",
+          options: ["A는 유아기 아동으로 죽음을 일시적 이별로 인지하고, B는 학령기 아동으로 죽음이 돌이킬 수 없음을 이해한다","A와 B 모두 청소년기 수준의 성숙한 이해를 보이고 있다","A는 학령기, B는 유아기 수준의 이해를 보이고 있다","두 아동 모두 죽음을 전혀 이해하지 못하므로 별도의 설명이 필요하지 않다"],
+          correct: 0,
+          explain: "3세 유아는 죽음을 일시적인 이별로 인지하여 다시 돌아올 것이라 생각하는 것이 발달적으로 자연스러운 반응입니다. 9세 학령기 아동은 성인과 유사한 수준으로 죽음이 피할 수 없고 돌이킬 수 없다는 것을 이해할 수 있는 시기입니다."
+        }
+      ]
+    },
+    {
+      title: "완화간호와 임종간호",
+      concepts: [
+        "완화간호는 말기 환아에게 연명치료를 하지 않고 마지막 삶을 최대한 편안하게, 인간적인 죽음을 맞이할 수 있도록 돕는 것입니다. 목표는 환아의 <b>가치감을 증진</b>시킬 수 있는 치유적 환경을 제공하고, 환아와 가족에게 최상의 돌봄으로 <b>삶의 질을 높이는 것</b>입니다.",
+        "심리적 측면의 간호에서는 아동이 <b>스스로 감정을 표현하도록 기다려주고 지지</b>하는 것이 중요하며, <b>부모는 자신의 불안한 감정을 아동 앞에서 드러내지 않아야</b> 합니다. 조금 큰 아동에게는 유서 작성을 돕고 스스로 <b>의사결정을 할 수 있도록 지지</b>하는 것이 필요합니다.",
+        "사회적 측면에서는 학업이 지속될 수 있도록 학습을 지원하고, 신체상 저하를 예방하기 위해 가발 등을 지원합니다. 호스피스 완화간호사는 신체증상 조절, 아동과 가족의 삶의 통합, 형제자매·부모·조부모의 심리·사회·영적 요구에 대한 사정과 중재를 담당합니다.",
+        "임종간호에서 간호사는 아동의 질문에 <b>진심으로 솔직하게 대답</b>해야 하며, 가족과 간호사가 끝까지 함께한다는 안도감을 주고 <b>절대 아동을 혼자 두지 않아야</b> 합니다. 임종 순간에는 가족과 함께하며, 사후에는 가족이 애도할 수 있는 시간을 제공합니다."
+      ],
+      questions: [
+        {
+          scenario: "말기 진단을 받은 10세 아동의 부모가 아동 앞에서 눈물을 참지 못하고 불안한 모습을 자주 보이며, 아동에게 병에 대한 이야기를 피하고 있다.",
+          text: "담당간호사가 이 부모에게 제공할 교육으로 가장 옳은 것은?",
+          options: ["부모가 지나치게 불안한 감정을 아동 앞에서 드러내지 않도록 하고, 아동이 스스로 감정을 표현할 수 있도록 기다려주며 지지하도록 안내한다","아동에게는 병에 대한 사실을 절대 알리지 않는 것이 가장 좋은 방법이라고 안내한다","부모의 감정 표현은 아동에게 전혀 영향을 주지 않으므로 신경 쓰지 않아도 된다고 안내한다","아동이 스스로 감정을 정리하도록 가능한 혼자 있는 시간을 많이 갖게 한다"],
+          correct: 0,
+          explain: "완화간호의 심리적 측면에서 부모는 자신의 불안한 감정을 아동 앞에서 드러내지 않아야 하며, 아동이 스스로 감정을 표현하도록 기다려주고 지지하는 것이 중요합니다. 또한 임종간호 원칙상 아동을 혼자 두지 않아야 하며, 아동의 발달수준에 맞는 솔직한 설명이 필요합니다."
+        }
+      ]
+    }
+  ];
+
+  var BADGE_TITLES = ["골육종 이해 배지","발달단계별 죽음개념 배지","완화간호·임종간호 배지"];
+
+  /* =============== FORM CONFIG (아동간호학Ⅳ, 재사용) =============== */
+  var FORM = {
+    actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSclE6asDoLcTrHsHZncpAlOQf4aDkqSIahso2PyAOrEP-LVCQ/formResponse",
+    entries: {
+      name: "entry.1443833836",
+      studentId: "entry.1858082525",
+      finalLevel: "entry.1976250955",
+      badgeCount: "entry.1425446951",
+      levelDetail: "entry.1136420015",
+      submittedAt: "entry.1370722927"
+    }
+  };
+
+  /* =============== STATE =============== */
+  var state = {
+    name: "",
+    id: "",
+    levelIndex: 0,      // 0,1,2
+    qIndex: 0,
+    mistakesInLevel: false,
+    badges: [false,false,false],
+    levelDetailLog: []
+  };
+
+  /* =============== HELPERS =============== */
+  function $(id){ return document.getElementById(id); }
+  function showScreen(id){
+    document.querySelectorAll(".screen").forEach(function(s){ s.classList.remove("active"); });
+    $(id).classList.add("active");
+    window.scrollTo(0,0);
+  }
+  function updateHeaderBadges(){
+    document.querySelectorAll("#headerBadges .badge-slot").forEach(function(el, i){
+      el.classList.toggle("earned", state.badges[i]);
+    });
+  }
+
+  /* =============== START =============== */
+  $("startBtn").addEventListener("click", function(){
+    var name = $("studentName").value.trim();
+    var id = $("studentId").value.trim();
+    if(!name || !id){
+      alert("이름과 학번을 모두 입력해주세요.");
+      return;
+    }
+    state.name = name;
+    state.id = id;
+    state.levelIndex = 0;
+    renderConcept();
+  });
+
+  /* =============== CONCEPT SCREEN =============== */
+  function renderConcept(){
+    var lv = LEVELS[state.levelIndex];
+    $("conceptTag").textContent = "LEVEL " + (state.levelIndex+1);
+    $("conceptTitle").textContent = lv.title;
+    var html = "";
+    lv.concepts.forEach(function(c){
+      html += '<div class="concept-item"><span class="concept-dot">✓</span><span>'+c+'</span></div>';
+    });
+    $("conceptList").innerHTML = html;
+    showScreen("screen-concept");
+  }
+  $("conceptStartBtn").addEventListener("click", function(){
+    state.qIndex = 0;
+    state.mistakesInLevel = false;
+    renderQuestion();
+  });
+
+  /* =============== QUESTION SCREEN =============== */
+  function shuffleOptions(q){
+    var order = q.options.map(function(_, i){ return i; });
+    for(var i = order.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    }
+    var shuffledOptions = order.map(function(origIdx){ return q.options[origIdx]; });
+    var newCorrect = order.indexOf(q.correct);
+    return { options: shuffledOptions, correct: newCorrect };
+  }
+
+  function renderQuestion(){
+    var lv = LEVELS[state.levelIndex];
+    var q = lv.questions[state.qIndex];
+    var shuffled = shuffleOptions(q);
+    $("qLevelTag").textContent = "LEVEL " + (state.levelIndex+1);
+    $("qScenario").textContent = q.scenario;
+    $("qText").textContent = q.text;
+    var pct = Math.round(((state.qIndex)/lv.questions.length)*100);
+    $("progressFill").style.width = pct + "%";
+    $("progressLabel").textContent = (state.qIndex+1) + " / " + lv.questions.length;
+
+    var optHtml = "";
+    shuffled.options.forEach(function(opt, i){
+      optHtml += '<button class="opt" data-i="'+i+'">'+opt+'</button>';
+    });
+    $("qOptions").innerHTML = optHtml;
+    $("qFeedback").className = "feedback";
+    $("qFeedback").textContent = "";
+    $("nextBtn").style.display = "none";
+
+    var optButtons = document.querySelectorAll("#qOptions .opt");
+    optButtons.forEach(function(btn){
+      btn.setAttribute("type", "button");
+      btn.addEventListener("click", function handler(){
+        var idx = parseInt(btn.getAttribute("data-i"), 10);
+        if(idx === shuffled.correct){
+          btn.classList.add("correct");
+          optButtons.forEach(function(b){ b.classList.add("disabled"); });
+          $("qFeedback").className = "feedback show ok";
+          $("qFeedback").textContent = "✅ 정답입니다! " + q.explain;
+          $("nextBtn").style.display = "block";
+        } else {
+          btn.classList.add("wrong");
+          btn.classList.add("disabled");
+          state.mistakesInLevel = true;
+          $("qFeedback").className = "feedback show no";
+          $("qFeedback").textContent = "❌ 다시 한 번 생각해보세요. 정답을 찾을 때까지 다른 보기를 선택해보세요.";
+        }
+      });
+    });
+
+    showScreen("screen-question");
+  }
+
+  $("nextBtn").addEventListener("click", function(){
+    var lv = LEVELS[state.levelIndex];
+    state.qIndex++;
+    if(state.qIndex < lv.questions.length){
+      renderQuestion();
+    } else {
+      // level complete
+      state.levelDetailLog.push("Lv"+(state.levelIndex+1)+":"+(state.mistakesInLevel ? "배지없음" : "배지획득"));
+      if(!state.mistakesInLevel){
+        state.badges[state.levelIndex] = true;
+      }
+      updateHeaderBadges();
+      renderBadgeScreen();
+    }
+  });
+
+  /* =============== BADGE SCREEN =============== */
+  function renderBadgeScreen(){
+    var earned = state.badges[state.levelIndex];
+    $("badgeTitle").textContent = earned ? BADGE_TITLES[state.levelIndex] + " 획득!" : "레벨 " + (state.levelIndex+1) + " 완료";
+    $("badgeDesc").textContent = earned
+      ? "실수 없이 레벨을 완료해 배지를 획득했습니다!"
+      : "레벨을 완료했습니다. 다음 레벨에서 배지에 도전해보세요.";
+    document.querySelector(".badge-pop .medal").textContent = earned ? "🏅" : "📘";
+    $("badgeNextBtn").textContent = (state.levelIndex < LEVELS.length-1) ? "다음 레벨로" : "결과 확인하기";
+    showScreen("screen-badge");
+  }
+
+  $("badgeNextBtn").addEventListener("click", function(){
+    if(state.levelIndex < LEVELS.length - 1){
+      state.levelIndex++;
+      renderConcept();
+    } else {
+      renderFinal();
+    }
+  });
+
+  /* =============== FINAL SCREEN =============== */
+  function renderFinal(){
+    $("fName").textContent = state.name;
+    $("fId").textContent = state.id;
+    $("fLevel").textContent = "Lv." + LEVELS.length + " 완료";
+    var badgeCount = state.badges.filter(Boolean).length;
+    $("fBadgeCount").textContent = badgeCount + " / 3";
+    document.querySelectorAll("#finalBadges .final-badge").forEach(function(el, i){
+      el.classList.toggle("locked", !state.badges[i]);
+    });
+    showScreen("screen-final");
+  }
+
+  /* =============== GOOGLE FORM SUBMIT =============== */
+  $("submitBtn").addEventListener("click", function(){
+    var btn = $("submitBtn");
+    btn.disabled = true;
+    btn.textContent = "제출 중...";
+    $("submitStatus").textContent = "";
+
+    var badgeCount = state.badges.filter(Boolean).length;
+    var now = new Date();
+    var submittedAt = now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0")+" "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")+":"+String(now.getSeconds()).padStart(2,"0");
+
+    var form = document.createElement("form");
+    form.action = FORM.actionUrl;
+    form.method = "POST";
+    form.target = "hidden_iframe";
+    form.style.display = "none";
+
+    function addField(entryName, value){
+      var input = document.createElement("input");
+      input.type = "hidden";
+      input.name = entryName;
+      input.value = value;
+      form.appendChild(input);
+    }
+
+    addField(FORM.entries.name, state.name);
+    addField(FORM.entries.studentId, state.id);
+    addField(FORM.entries.finalLevel, "Lv." + LEVELS.length + " 완료");
+    addField(FORM.entries.badgeCount, badgeCount + "/3");
+    addField(FORM.entries.levelDetail, state.levelDetailLog.join(" | "));
+    addField(FORM.entries.submittedAt, submittedAt);
+
+    document.body.appendChild(form);
+    form.submit();
+
+    setTimeout(function(){
+      $("submitStatus").textContent = "제출이 완료되었습니다. 수고하셨습니다!";
+      btn.textContent = "제출 완료";
+      setTimeout(function(){
+        if(form.parentNode) form.parentNode.removeChild(form);
+      }, 1500);
+    }, 900);
+  });
+
+  updateHeaderBadges();
+})();
+</script>
+</body>
+</html>
